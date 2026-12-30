@@ -24,10 +24,12 @@ def intensity_energy(energy_gev, intensity):
     plt.scatter(energy_gev[indices], intensity[indices], color='red', label='Key Points')
 
     for i in indices:
-        plt.text(energy_gev[i], intensity[i], f'({energy_gev[i]:.2f}, {intensity[i]:.2f})', fontsize=8, ha='left',
-                 va='bottom')
+        plt.annotate(f'({energy_gev[i]:.2f}, {intensity[i]:.2f})', (energy_gev[i], intensity[i]),
+                     xytext=(-6, 4), textcoords='offset points', fontsize=9, ha='right', va='bottom')
 
     plt.plot(energy_gev, intensity)
+    plt.xlim(0.2, 4.15)
+    plt.ylim(0, 520)
     plt.title('Power radiated by one electron against beam energy')
     plt.xlabel('Energy of Beam (GeV)')
     plt.ylabel('Power radiated (nW)')

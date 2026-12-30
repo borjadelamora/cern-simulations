@@ -40,7 +40,8 @@ def bremsstrahlung_radiation(energy, v, lorentz_factor):
 
     for i in regions:
         regions_median.append((i[0] + i[1]) / 2)
-        integral = quad(integrand, i[0], i[1], args=(w, v, lorentz_factor), epsabs=0, epsrel=1e-8)[0]
+        # quad misses the tail if given infinity, and nothing is left beyond 20 b_max
+        integral = quad(integrand, i[0], min(i[1], 20 * b_max), args=(w, v, lorentz_factor), epsabs=0, epsrel=1e-8)[0]
         power_per_frequency.append(2 * pi * c * n_pb * integral)
 
     return regions_median, power_per_frequency
@@ -52,15 +53,16 @@ def intensity_energy(root, energy, power_per_frequency):
     ax_xy.set_xlabel('Energy of Beam (GeV)')
     ax_xy.set_ylabel('Power per unit angular frequency ($10^{-23}$ W s)')
     ax_xy.plot(energy, power_per_frequency)
+    ax_xy.set_xlim(0.85, 4.7)
+    ax_xy.set_ylim(1.53, 1.875)
 
     # Mark Points
     indices = np.linspace(0, INTERVALS - 1, 7, dtype=int)  # Get 10 evenly spaced indices
     ax_xy.scatter(energy[indices], power_per_frequency[indices], color='red', label='Key Points')
 
     for i in indices:
-        ax_xy.text(energy[i], power_per_frequency[i], f'({energy[i]:.2f}, {power_per_frequency[i]:.2f})',
-                   fontsize=8, ha='left',
-                   va='bottom')
+        ax_xy.annotate(f'({energy[i]:.2f}, {power_per_frequency[i]:.2f})', (energy[i], power_per_frequency[i]),
+                       xytext=(6, -4), textcoords='offset points', fontsize=9, ha='left', va='top')
     # Embed the Matplotlib plots in Tkinter window
     canvas_xy = FigureCanvasTkAgg(fig_xy, master=root)
     canvas_xy.get_tk_widget().pack(side=tk.LEFT, fill=tk.BOTH, expand=1)  # Display on the left

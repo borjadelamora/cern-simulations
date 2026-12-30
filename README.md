@@ -14,11 +14,12 @@ website: https://borjadelamora.com/cern-simulations
 | Script | Description |
 | --- | --- |
 | `synchrotron_radiation.py` | Plots the power radiated by an electron as a function of beam energy, for a fixed magnetic field. |
-| `bremsstrahlung.py` | Estimates the power emitted per unit frequency when a single electron is deflected by a lead target, integrating over the impact parameter. |
+| `bremsstrahlung.py` | Estimates the power emitted per unit angular frequency when a single electron is deflected by a lead target, integrating over the impact parameter. |
 | `xray_camera.py` | Models a Gaussian electron beam passing through the detector stages (target, photocathode, scintillator, phosphor screen) and shows the resulting intensity map. |
 
 The `experiments/` folder holds earlier, rougher scripts kept for reference:
 `bremsstrahlung_3d.py`, `deflection.py`, `frequency.py` and `photocathode.py`.
+They have not been updated.
 
 ## Results
 
@@ -49,8 +50,12 @@ and `bremsstrahlung.py` use Tkinter, which ships with most Python installations.
 
 ## Physics references
 
-The bremsstrahlung treatment follows Chapter 7 of the MIT OpenCourseWare notes on
+The integration limits for bremsstrahlung are based on Chapter 7 of the MIT
+OpenCourseWare notes on
 [Electromagnetic Interactions](https://ocw.mit.edu/courses/22-105-electromagnetic-interactions-fall-2005/).
+The equations for the radiated power can be found in Zeković et al.,
+[Relativistic Non-Thermal Bremsstrahlung Radiation](https://arxiv.org/abs/1310.5639) (2013).
+This is a simplified estimate that leaves out electron recoil and atomic screening.
 
 ## Licence
 
