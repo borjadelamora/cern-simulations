@@ -1,10 +1,10 @@
 # CERN Simulations
 
-A set of Python simulations modelling the radiation a high-energy electron beam
-produces when it strikes a target, written for a Beamline for Schools proposal
-to CERN. The proposal was titled *Testing the Imaging Properties of Synchrotron
-Radiation and Bremsstrahlung with a Self-Designed X-Ray Camera*, and these
-scripts predict the patterns we expected to measure.
+Python simulations of the radiation a high-energy electron beam produces when it
+strikes a target. These are updated versions of the simulations I wrote for our
+group's proposal to CERN's Beamline for Schools competition, *Testing the Imaging
+Properties of Synchrotron Radiation and Bremsstrahlung with a Self-Designed X-Ray
+Camera*.
 
 A full write-up of the physics, with the derivations behind each figure, is on my
 website: https://borjadelamora.com/cern-simulations
